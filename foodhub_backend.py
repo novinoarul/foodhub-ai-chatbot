@@ -9,6 +9,7 @@ import re
 import time
 import random
 import sqlite3
+from pathlib import Path
 from typing import List, Dict, Any, Optional
 
 # Data analysis and manipulation library
