@@ -1,0 +1,9 @@
+
+streamlit
+langchain
+langchain-core
+langchain-community
+langchain-openai
+langgraph
+sqlalchemy
+pydantic
