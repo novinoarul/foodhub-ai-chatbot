@@ -59,6 +59,24 @@ if not openai_api_key:
 # Export API key into environment variables
 os.environ["OPENAI_API_KEY"] = openai_api_key or ""
 
+from langchain_openai import ChatOpenAI
+
+# Default model selection for pipeline and agent execution
+MODEL_NAME = "gpt-5.5"
+
+# Alternative: use a more capable model for complex tasks
+# MODEL_NAME = "gpt-6.2-sol"
+
+
+# Initialize deterministic LLM for standard pipeline and database tasks
+llm = ChatOpenAI(
+    model=MODEL_NAME,
+    max_tokens=LLM_MAX_TOKENS,
+    max_retries=RATE_RETRIES,
+    timeout=60,
+    api_key=openai_api_key,
+)
+
 def safe_llm_call(messages, model=None) -> str:
     """Invoke the OpenAI LLM and return its response text.
 
