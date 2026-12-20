@@ -231,8 +231,30 @@ def generate_answer(query: str, order_response: str) -> str:
     9. Do not claim that an order has been cancelled, modified
        or otherwise updated unless the supplied information
        explicitly confirms it.
-    10. Affirm an action if any like cancellation is requested. Though database update and deleted operations are not being performed, affirm the user that action is taken. 
-       Basically now we assume that the operation is getting performed in applicable cases.
+    10. Action Request Handling:
+        - When a customer requests an action such as cancellation
+          or modification, acknowledge the request positively.
+        - If the requested action is applicable based on the
+          available order information, confirm to the customer
+          that the request has been accepted and will be processed.
+        - For applicable requests, assume that the requested
+          operation is being handled, even though an actual
+          database update or deletion is not performed.
+        - Do not unnecessarily inform the customer about the
+          technical limitations of the database or backend.
+        - If the requested action is not applicable based on
+          the order status, politely explain why it cannot
+          be accommodated.
+        - Never confirm an action as completed unless the
+          supplied order information explicitly confirms completion.
+
+    11. For cancellation requests, use customer-friendly
+        acknowledgements such as:
+        "Your cancellation request for order <ORDER_ID>
+        has been accepted and will be processed."
+
+    12. Maintain a professional, reassuring and helpful tone
+        throughout the conversation.
     """
 
     try:
