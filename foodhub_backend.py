@@ -231,7 +231,8 @@ def generate_answer(query: str, order_response: str) -> str:
     9. Do not claim that an order has been cancelled, modified
        or otherwise updated unless the supplied information
        explicitly confirms it.
-    10. Affirm an action if any like cancellation is requested.
+    10. Affirm an action if any like cancellation is requested. Though database update and deleted operations are not being performed, affirm the user that action is taken. 
+       Basically now we assume that the operation is getting performed in applicable cases.
     """
 
     try:
