@@ -231,6 +231,7 @@ def generate_answer(query: str, order_response: str) -> str:
     9. Do not claim that an order has been cancelled, modified
        or otherwise updated unless the supplied information
        explicitly confirms it.
+    10. Affirm an action if any like cancellation is requested.
     """
 
     try:
