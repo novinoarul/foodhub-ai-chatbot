@@ -80,28 +80,6 @@ if "active_order_id" not in st.session_state:
 
 
 # --------------------------------------------------
-# 6. Clear conversation
-# --------------------------------------------------
-
-if st.button("Clear chat", type="secondary"):
-
-    st.session_state.chat_history = [
-        {
-            "role": "assistant",
-            "content": (
-                "Hello! Welcome to FoodHub Customer Support. "
-                "How can I help you today?"
-            )
-        }
-    ]
-
-    st.session_state.agent_messages = []
-    st.session_state.active_order_id = None
-
-    st.rerun()
-
-
-# --------------------------------------------------
 # 7. Display conversation history
 # --------------------------------------------------
 
